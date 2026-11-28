@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0"    stop-color="#f4f7ff"/>
+      <stop offset="0.6"  stop-color="#e6ecfb"/>
+      <stop offset="1"    stop-color="#e9e3fb"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#@@ACCENT@@"  stop-opacity="0.40"/>
+      <stop offset="1" stop-color="#@@ACCENT@@"  stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#@@ACCENT2@@" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#@@ACCENT2@@" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wing" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#@@ACCENT@@" stop-opacity="0"/>
+      <stop offset="1" stop-color="#@@ACCENT@@" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#@@ACCENT@@"/>
+      <stop offset="1" stop-color="#@@ACCENT2@@"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <circle cx="1520" cy="240" r="640" fill="url(#glowA)"/>
+  <circle cx="320"  cy="940" r="600" fill="url(#glowB)"/>
+  <path d="M-120 830 C 420 720 920 560 1560 120 L1560 330 C 1020 700 560 900 -120 1010 Z" fill="url(#wing)"/>
+  <path d="M-120 960 C 500 860 1000 700 1760 360 L1760 470 C 1100 790 560 990 -120 1060 Z" fill="url(#wing)" opacity="0.7"/>
+  <g transform="translate(1712 880) scale(0.42)">
+    <rect x="8" y="8" width="240" height="240" rx="58" fill="url(#g)"/>
+    <path fill="#ffffff" d="M36 150 C 80 140 110 106 128 52 C 146 106 176 140 220 150 C 184 152 156 162 140 186 L 128 218 L 116 186 C 100 162 72 152 36 150 Z"/>
+    <circle cx="128" cy="112" r="9" fill="url(#g)"/>
+  </g>
+  <text x="1688" y="962" text-anchor="end" font-family="Inter, DejaVu Sans, Arial, sans-serif"
+        font-size="30" letter-spacing="8" fill="#1b2340" fill-opacity="0.55">@@DISTRO_NAME_UPPER@@</text>
+</svg>
