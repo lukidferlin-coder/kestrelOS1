@@ -1,0 +1,70 @@
+name: Build ISO
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write   # needed to publish the Release
+  issues: write     # needed to report build failures
+
+jobs:
+  iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache
+          df -h /
+
+      - name: Restore executable bits (web upload drops them)
+        run: chmod +x build.sh scripts/*.sh overlay/auto/* overlay/config/hooks/live/* overlay/config/includes.chroot/usr/bin/* overlay/config/includes.chroot/usr/sbin/*
+
+      - name: Build inside Debian 13 container
+        run: |
+          set -o pipefail
+          make docker-iso 2>&1 | tee build-output.log
+
+      - name: Upload ISO as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kestrel-iso
+          path: out/*
+          compression-level: 0
+
+      - name: Publish ISO as a GitHub Release
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "build-${{ github.run_number }}" out/* \
+            --target "$GITHUB_SHA" \
+            --title "Kestrel OS ISO (build ${{ github.run_number }})" \
+            --notes "ISO and SHA-256 checksum built by workflow run ${{ github.run_id }}."
+
+      - name: Upload build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: |
+            build-output.log
+            build/build.log
+          if-no-files-found: ignore
+
+      - name: Open an issue with the log tail on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "Workflow run failed: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo
+            echo '```'
+            tail -c 20000 build-output.log 2>/dev/null || echo "(no build-output.log)"
+            echo '```'
+          } > issue.md
+          gh issue create --title "Build ISO failed (run ${{ github.run_number }})" --body-file issue.md
